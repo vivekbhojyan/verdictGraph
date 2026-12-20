@@ -481,22 +481,17 @@ export function PlaygroundView() {
         {/* Question Strip */}
         <div className="mt-4 rounded-xl border border-zinc-200/80 bg-zinc-50/80 px-4 py-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-500">
-            <span className="font-mono font-semibold uppercase tracking-wider text-zinc-600">
-              Question · {draftInput.case_id}
+            <span className="font-mono font-semibold text-zinc-600">
+              {draftInput.case_id}
             </span>
-            <div className="flex items-center gap-3">
-              <span className="font-mono">
-                {draftInput.documents.length} records · max 5 citations
-              </span>
-              <button
-                type="button"
-                onClick={() => setEditingHeader((v) => !v)}
-                className="inline-flex items-center gap-1 font-medium text-[#04786c] hover:underline"
-              >
-                <Edit3 size={11} />
-                {editingHeader ? "Done" : "Edit Question"}
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setEditingHeader((v) => !v)}
+              className="inline-flex items-center gap-1 font-medium text-[#04786c] hover:underline"
+            >
+              <Edit3 size={11} />
+              {editingHeader ? "Done" : "Edit Question"}
+            </button>
           </div>
 
           {editingHeader ? (
@@ -562,7 +557,7 @@ export function PlaygroundView() {
               </p>
             </div>
 
-            {result ? (
+            {result && (
               <div className="mt-8">
                 <div className="mb-2 font-mono text-[10px] uppercase tracking-wider text-white/75">
                   Proof Records ({result.evidence.length}/5)
@@ -581,11 +576,6 @@ export function PlaygroundView() {
                   ))}
                 </div>
               </div>
-            ) : (
-              <p className="mt-8 text-xs leading-relaxed text-white/75">
-                Click <strong>Check Eligibility</strong> to read the official rules, ignore drafts
-                and rumors, and prove the answer using at most 5 records.
-              </p>
             )}
           </div>
 
@@ -645,66 +635,64 @@ export function PlaygroundView() {
               )}
 
               {/* Horizontal-Ruled Criteria Checklist */}
-              <div className="mt-6 divide-y divide-zinc-200 border-t border-zinc-200">
-                {!result ? (
-                  <div className="py-4 text-xs text-zinc-500">
-                    Policy criteria checks will appear here after verification.
-                  </div>
-                ) : result.trace.criteria.length === 0 ? (
-                  <div className="flex items-center justify-between py-3.5 text-sm text-zinc-600">
-                    <span>No active final policy found</span>
-                    <HelpCircle size={16} className="text-amber-500" />
-                  </div>
-                ) : (
-                  result.trace.criteria.map((item) => {
-                    const targetId = item.facts[0]?.doc_id ?? item.requirement?.doc_id;
-                    return (
-                      <button
-                        key={item.criterion}
-                        type="button"
-                        onClick={() => targetId && focusDocument(targetId)}
-                        className="flex w-full items-center justify-between gap-4 py-3.5 text-left transition hover:bg-zinc-50/80"
-                      >
-                        <div className="min-w-0">
-                          <div className="text-sm font-medium text-zinc-900">
-                            {formatCriterionLabel(item)}
+              {result && (
+                <div className="mt-6 divide-y divide-zinc-200 border-t border-zinc-200">
+                  {result.trace.criteria.length === 0 ? (
+                    <div className="flex items-center justify-between py-3.5 text-sm text-zinc-600">
+                      <span>No active final policy found</span>
+                      <HelpCircle size={16} className="text-amber-500" />
+                    </div>
+                  ) : (
+                    result.trace.criteria.map((item) => {
+                      const targetId = item.facts[0]?.doc_id ?? item.requirement?.doc_id;
+                      return (
+                        <button
+                          key={item.criterion}
+                          type="button"
+                          onClick={() => targetId && focusDocument(targetId)}
+                          className="flex w-full items-center justify-between gap-4 py-3.5 text-left transition hover:bg-zinc-50/80"
+                        >
+                          <div className="min-w-0">
+                            <div className="text-sm font-medium text-zinc-900">
+                              {formatCriterionLabel(item)}
+                            </div>
+                            <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-zinc-500">
+                              {item.requirement && (
+                                <span>
+                                  Policy:{" "}
+                                  <code className="font-mono text-zinc-700">
+                                    {item.requirement.doc_id}
+                                  </code>
+                                </span>
+                              )}
+                              {item.facts.length > 0 && (
+                                <span>
+                                  · Student:{" "}
+                                  {item.facts.map((f, idx) => (
+                                    <span key={f.doc_id}>
+                                      {idx > 0 && ", "}
+                                      <code className="font-mono text-zinc-700">{f.doc_id}</code> (
+                                      {String(f.value)})
+                                    </span>
+                                  ))}
+                                </span>
+                              )}
+                            </div>
                           </div>
-                          <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-zinc-500">
-                            {item.requirement && (
-                              <span>
-                                Policy:{" "}
-                                <code className="font-mono text-zinc-700">
-                                  {item.requirement.doc_id}
-                                </code>
-                              </span>
-                            )}
-                            {item.facts.length > 0 && (
-                              <span>
-                                · Student:{" "}
-                                {item.facts.map((f, idx) => (
-                                  <span key={f.doc_id}>
-                                    {idx > 0 && ", "}
-                                    <code className="font-mono text-zinc-700">{f.doc_id}</code> (
-                                    {String(f.value)})
-                                  </span>
-                                ))}
-                              </span>
-                            )}
-                          </div>
-                        </div>
 
-                        {item.status === "SATISFIED" ? (
-                          <Check size={17} className="shrink-0 text-[#04786c]" strokeWidth={2.5} />
-                        ) : item.status === "FAILED" ? (
-                          <X size={17} className="shrink-0 text-rose-600" strokeWidth={2.5} />
-                        ) : (
-                          <HelpCircle size={17} className="shrink-0 text-amber-500" />
-                        )}
-                      </button>
-                    );
-                  })
-                )}
-              </div>
+                          {item.status === "SATISFIED" ? (
+                            <Check size={17} className="shrink-0 text-[#04786c]" strokeWidth={2.5} />
+                          ) : item.status === "FAILED" ? (
+                            <X size={17} className="shrink-0 text-rose-600" strokeWidth={2.5} />
+                          ) : (
+                            <HelpCircle size={17} className="shrink-0 text-amber-500" />
+                          )}
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>

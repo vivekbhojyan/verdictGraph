@@ -105,9 +105,6 @@ export function BenchmarkView() {
           <div className="flex flex-col justify-between bg-[#04786c] p-7 text-white">
             <div>
               <h2 className="text-3xl font-bold tracking-tight">Run All Test Cases</h2>
-              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/80">
-                {demoCases.length} TEST CASES · LIVE CHECK
-              </p>
             </div>
             <button
               type="button"

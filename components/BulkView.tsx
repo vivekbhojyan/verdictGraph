@@ -411,13 +411,6 @@ export function BulkView() {
                 <FileSpreadsheet size={19} />
               </div>
               <h2 className="mt-6 text-3xl font-bold tracking-tight">Check Many Students</h2>
-              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/80">
-                RULES + EXCEL (.XLSX / .CSV)
-              </p>
-              <p className="mt-3 text-xs leading-relaxed text-white/75">
-                Add your hiring rules, upload an Excel sheet of students & records, and check the
-                entire batch at the same time.
-              </p>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-2">
@@ -589,7 +582,7 @@ export function BulkView() {
                 type="text"
                 value={extraPolicy}
                 onChange={(e) => setExtraPolicy(e.target.value)}
-                placeholder="Optional extra policy text (e.g. 2026 graduates only, 75% attendance)..."
+                placeholder="Optional extra policy notes..."
                 aria-label="Extra policy notes"
                 className="mt-2.5 w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs text-zinc-800 placeholder:text-zinc-400 outline-none focus:border-[#04786c] focus:bg-white"
               />

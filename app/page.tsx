@@ -23,23 +23,13 @@ export default function Dashboard() {
     <div className="min-h-screen bg-[#f4f5f6] text-zinc-900">
       <header className="sticky top-0 z-20 border-b border-zinc-200/90 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#04786c] text-white shadow-sm">
-              <Radar size={18} />
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#04786c] text-white shadow-sm">
+              <Radar size={17} />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-sm font-bold tracking-tight text-zinc-950">
-                  VerdictGraph
-                </h1>
-                <span className="rounded-full border border-[#04786c]/20 bg-[#04786c]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#04786c]">
-                  Placement Checker
-                </span>
-              </div>
-              <p className="text-[11px] text-zinc-500">
-                Placement eligibility checker · up to 5 proof records
-              </p>
-            </div>
+            <h1 className="text-sm font-bold tracking-tight text-zinc-950">
+              VerdictGraph
+            </h1>
           </div>
 
           <div
