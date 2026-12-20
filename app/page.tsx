@@ -11,7 +11,7 @@ type TabId = "playground" | "bulk" | "benchmark" | "scoring";
 
 const tabs: Array<{ id: TabId; label: string }> = [
   { id: "playground", label: "Check Student" },
-  { id: "bulk", label: "Bulk / Excel" },
+  { id: "bulk", label: "Check in Bulk" },
   { id: "benchmark", label: "Run All Test Cases" },
   { id: "scoring", label: "API" },
 ];
