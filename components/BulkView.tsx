@@ -254,6 +254,7 @@ export function BulkView() {
   const [decisionFilter, setDecisionFilter] = useState<"all" | Decision>("all");
   const [results, setResults] = useState<Record<number, BulkResult>>({});
   const [running, setRunning] = useState(false);
+  const [tourStep, setTourStep] = useState<1 | 2 | 3 | null>(1);
 
   function addRule() {
     setRules((prev) => [
@@ -285,6 +286,7 @@ export function BulkView() {
         });
         setStudents(rowsToGeneric(jsonRows));
         setResults({});
+        setTourStep((prev) => (prev === 2 ? 3 : prev));
       } catch {
         setStudents([]);
       }
@@ -310,6 +312,7 @@ export function BulkView() {
     link.href = "/sample-50-students.xlsx";
     link.download = "sample-50-students.xlsx";
     link.click();
+    setTourStep((prev) => (prev === 1 ? 2 : prev));
   }
 
   function exportResultsExcel() {
@@ -373,6 +376,7 @@ export function BulkView() {
 
   async function runBulkCheck() {
     if (students.length === 0) return;
+    setTourStep(null);
     setRunning(true);
     setResults({});
     setDecisionFilter("all");
@@ -403,9 +407,9 @@ export function BulkView() {
   return (
     <div className="space-y-6">
       {/* Split Hero Card */}
-      <section className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
+      <section className="rounded-2xl border border-zinc-200 bg-white shadow-sm">
         <div className="grid md:grid-cols-[minmax(250px,0.8fr)_minmax(0,1.4fr)]">
-          <div className="flex flex-col justify-between bg-[#04786c] p-7 text-white">
+          <div className="flex flex-col justify-between rounded-t-2xl bg-[#04786c] p-7 text-white md:rounded-l-2xl md:rounded-tr-none">
             <div>
               <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10">
                 <FileSpreadsheet size={19} />
@@ -414,24 +418,37 @@ export function BulkView() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => void runBulkCheck()}
-                disabled={running || students.length === 0}
-                className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-bold text-[#04786c] shadow-sm transition hover:bg-zinc-100 disabled:cursor-wait disabled:opacity-70"
-              >
-                {running ? (
-                  <>
-                    <Loader2 size={13} className="animate-spin" />
-                    Checking {completedCount}/{students.length}…
-                  </>
-                ) : (
-                  <>
-                    <Play size={12} className="fill-current" />
-                    Check {students.length} Students
-                  </>
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => void runBulkCheck()}
+                  disabled={running || students.length === 0}
+                  className={`inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-bold text-[#04786c] shadow-sm transition hover:bg-zinc-100 disabled:cursor-wait disabled:opacity-70 ${
+                    tourStep === 3 ? "ring-4 ring-white/50" : ""
+                  }`}
+                >
+                  {running ? (
+                    <>
+                      <Loader2 size={13} className="animate-spin" />
+                      Checking {completedCount}/{students.length}…
+                    </>
+                  ) : (
+                    <>
+                      <Play size={12} className="fill-current" />
+                      Check {students.length} Students
+                    </>
+                  )}
+                </button>
+                {tourStep === 3 && (
+                  <TourPopup
+                    step={3}
+                    title={`Check all ${students.length} students`}
+                    body="Click here to run the rules against your uploaded Excel sheet."
+                    align="left"
+                    onClose={() => setTourStep(null)}
+                  />
                 )}
-              </button>
+              </div>
 
               {completedCount > 0 && (
                 <button
@@ -458,16 +475,31 @@ export function BulkView() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#04786c]/30 bg-[#04786c]/10 px-3 py-1.5 text-xs font-semibold text-[#04786c] transition hover:bg-[#04786c]/15">
-                  <Upload size={13} />
-                  Upload Excel (.xlsx / .csv)
-                  <input
-                    type="file"
-                    accept=".xlsx,.xls,.csv,.tsv"
-                    onChange={handleWorkbookUpload}
-                    className="sr-only"
-                  />
-                </label>
+                <div className="relative">
+                  <label
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#04786c]/30 bg-[#04786c]/10 px-3 py-1.5 text-xs font-semibold text-[#04786c] transition hover:bg-[#04786c]/15 ${
+                      tourStep === 2 ? "ring-4 ring-[#04786c]/30" : ""
+                    }`}
+                  >
+                    <Upload size={13} />
+                    Upload Excel (.xlsx / .csv)
+                    <input
+                      type="file"
+                      accept=".xlsx,.xls,.csv,.tsv"
+                      onChange={handleWorkbookUpload}
+                      className="sr-only"
+                    />
+                  </label>
+                  {tourStep === 2 && (
+                    <TourPopup
+                      step={2}
+                      title="Upload the downloaded Excel"
+                      body="Select the sample-50-students.xlsx file you just downloaded."
+                      align="left"
+                      onClose={() => setTourStep(null)}
+                    />
+                  )}
+                </div>
                 <button
                   type="button"
                   onClick={() => setPasteMode((v) => !v)}
@@ -475,14 +507,29 @@ export function BulkView() {
                 >
                   {pasteMode ? "Cancel Paste" : "Paste Cells"}
                 </button>
-                <button
-                  type="button"
-                  onClick={downloadSampleExcel}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-600 hover:bg-zinc-50"
-                >
-                  <Download size={13} />
-                  Sample 50 .xlsx
-                </button>
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={downloadSampleExcel}
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
+                      tourStep === 1
+                        ? "border-[#04786c] bg-[#04786c]/10 font-semibold text-[#04786c] ring-4 ring-[#04786c]/30"
+                        : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50"
+                    }`}
+                  >
+                    <Download size={13} />
+                    Sample 50 .xlsx
+                  </button>
+                  {tourStep === 1 && (
+                    <TourPopup
+                      step={1}
+                      title="Download Sample 50 Students"
+                      body="Click here first to download sample-50-students.xlsx."
+                      align="right"
+                      onClose={() => setTourStep(null)}
+                    />
+                  )}
+                </div>
               </div>
             </div>
 
@@ -730,6 +777,51 @@ export function BulkView() {
           </table>
         </div>
       </section>
+    </div>
+  );
+}
+
+function TourPopup({
+  step,
+  title,
+  body,
+  align,
+  onClose,
+}: {
+  step: 1 | 2 | 3;
+  title: string;
+  body: string;
+  align: "left" | "right";
+  onClose: () => void;
+}) {
+  return (
+    <div
+      role="dialog"
+      aria-label={`Quick guide step ${step} of 3`}
+      className={`absolute top-full z-30 mt-3 w-64 rounded-xl border border-zinc-800 bg-zinc-950 p-3.5 text-white shadow-xl ${
+        align === "right" ? "right-0" : "left-0"
+      }`}
+    >
+      <div
+        className={`absolute -top-1.5 h-3 w-3 rotate-45 border-l border-t border-zinc-800 bg-zinc-950 ${
+          align === "right" ? "right-5" : "left-5"
+        }`}
+      />
+      <div className="flex items-center justify-between gap-2">
+        <span className="rounded-full bg-[#04786c] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+          Step {step} / 3
+        </span>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close guide"
+          className="rounded p-0.5 text-zinc-400 transition hover:bg-zinc-800 hover:text-white"
+        >
+          <X size={13} />
+        </button>
+      </div>
+      <div className="mt-2 text-xs font-bold text-white">{title}</div>
+      <p className="mt-1 text-[11px] leading-relaxed text-zinc-300">{body}</p>
     </div>
   );
 }
