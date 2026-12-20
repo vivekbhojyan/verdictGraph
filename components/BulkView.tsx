@@ -15,7 +15,12 @@ import {
 import { useMemo, useState } from "react";
 import * as XLSX from "xlsx";
 import { SignalMeter } from "@/components/SignalMeter";
-import type { ContextWarRequest, Decision, Operator } from "@/lib/contextWar/types";
+import type {
+  AnalysisResult,
+  ContextWarRequest,
+  Decision,
+  Operator,
+} from "@/lib/contextWar/types";
 
 interface HiringRule {
   id: string;
@@ -34,8 +39,35 @@ interface GenericStudentRow {
 interface BulkResult {
   decision?: Decision;
   evidence?: string[];
+  summary?: string;
   elapsed?: number;
   error?: string;
+}
+
+function summarizeVerdict(analysis: AnalysisResult): string {
+  if (analysis.decision === "eligible") {
+    return `Meets all ${analysis.trace.criteria.length} criteria`;
+  }
+  const issues = analysis.trace.criteria.filter((c) => c.status !== "SATISFIED");
+  if (issues.length === 0) {
+    return "No active policy requirements found";
+  }
+  return issues
+    .map((item) => {
+      const name = item.criterion.replaceAll("_", " ");
+      if (item.status === "FAILED") {
+        const val = item.facts[0]?.value;
+        const req = item.requirement
+          ? `${item.requirement.operator} ${Array.isArray(item.requirement.threshold) ? item.requirement.threshold.join("/") : item.requirement.threshold}`
+          : "";
+        return val !== undefined
+          ? `${name} (${String(val)} vs ${req})`
+          : `Failed ${name}`;
+      }
+      if (item.status === "MISSING") return `Missing ${name}`;
+      return `Conflicting ${name}`;
+    })
+    .join("; ");
 }
 
 const DEFAULT_RULES: HiringRule[] = [
@@ -286,6 +318,7 @@ export function BulkView() {
       return {
         ...s.fields,
         decision: res?.decision ?? res?.error ?? "pending",
+        summary: res?.summary ?? res?.error ?? "",
         evidence: res?.evidence ? res.evidence.join(", ") : "",
         latency_ms: res?.elapsed ?? "",
       };
@@ -293,20 +326,20 @@ export function BulkView() {
     const ws = XLSX.utils.json_to_sheet(exportRows);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Verified Results");
-    XLSX.writeFile(wb, "context-war-verified-results.xlsx");
+    XLSX.writeFile(wb, "verdictgraph-verified-results.xlsx");
   }
 
   async function verifySingleStudent(student: GenericStudentRow) {
     const started = performance.now();
     try {
       const payload = buildRequestForStudent(rules, extraPolicy, student);
-      const response = await fetch("/api/context-war", {
+      const response = await fetch("/api/context-war/analyze", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(payload),
       });
       const rawText = await response.text();
-      let body: { error?: string; decision?: Decision; evidence?: string[] };
+      let body: { error?: string } & Partial<AnalysisResult>;
       try {
         body = JSON.parse(rawText);
       } catch {
@@ -316,11 +349,13 @@ export function BulkView() {
       if (!response.ok) {
         throw new Error(body.error ?? `Request failed (${response.status})`);
       }
+      const analysis = body as AnalysisResult;
       setResults((prev) => ({
         ...prev,
         [student.rowIndex]: {
-          decision: body.decision,
-          evidence: body.evidence,
+          decision: analysis.decision,
+          evidence: analysis.evidence,
+          summary: summarizeVerdict(analysis),
           elapsed,
         },
       }));
@@ -617,6 +652,7 @@ export function BulkView() {
                 <th className="pb-3 pr-3 font-semibold">Student</th>
                 <th className="pb-3 pr-3 font-semibold">Submitted Info</th>
                 <th className="pb-3 pr-3 font-semibold">Decision</th>
+                <th className="pb-3 pr-3 font-semibold">Summary</th>
                 <th className="pb-3 pr-3 font-semibold">Evidence</th>
                 <th className="pb-3 text-right font-semibold">Time</th>
               </tr>
@@ -667,6 +703,23 @@ export function BulkView() {
                         </span>
                       ) : res?.error ? (
                         <span className="text-rose-600">{res.error}</span>
+                      ) : (
+                        <span className="text-zinc-300">—</span>
+                      )}
+                    </td>
+                    <td className="max-w-xs py-3 pr-3 text-xs text-zinc-600">
+                      {res?.summary ? (
+                        <span
+                          className={
+                            res.decision === "ineligible"
+                              ? "text-rose-700"
+                              : res.decision === "insufficient_info"
+                                ? "text-amber-700"
+                                : "text-zinc-600"
+                          }
+                        >
+                          {res.summary}
+                        </span>
                       ) : (
                         <span className="text-zinc-300">—</span>
                       )}
