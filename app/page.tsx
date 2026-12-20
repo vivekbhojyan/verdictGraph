@@ -10,14 +10,14 @@ import { ScoringView } from "@/components/ScoringView";
 type TabId = "playground" | "bulk" | "benchmark" | "scoring";
 
 const tabs: Array<{ id: TabId; label: string }> = [
-  { id: "playground", label: "Check Student" },
   { id: "bulk", label: "Check in Bulk" },
+  { id: "playground", label: "Check Student" },
   { id: "benchmark", label: "Run All Test Cases" },
   { id: "scoring", label: "Input & Output Format" },
 ];
 
 export default function Dashboard() {
-  const [activeTab, setActiveTab] = useState<TabId>("playground");
+  const [activeTab, setActiveTab] = useState<TabId>("bulk");
 
   return (
     <div className="min-h-screen bg-[#f4f5f6] text-zinc-900">
@@ -64,17 +64,17 @@ export default function Dashboard() {
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div
           role="tabpanel"
-          aria-labelledby="tab-playground"
-          hidden={activeTab !== "playground"}
-        >
-          <PlaygroundView />
-        </div>
-        <div
-          role="tabpanel"
           aria-labelledby="tab-bulk"
           hidden={activeTab !== "bulk"}
         >
           <BulkView />
+        </div>
+        <div
+          role="tabpanel"
+          aria-labelledby="tab-playground"
+          hidden={activeTab !== "playground"}
+        >
+          <PlaygroundView />
         </div>
         <div
           role="tabpanel"
