@@ -466,12 +466,12 @@ export function PlaygroundView() {
               {running ? (
                 <>
                   <Loader2 size={13} className="animate-spin" />
-                  Verifying…
+                  Checking…
                 </>
               ) : (
                 <>
                   <Play size={12} className="fill-current" />
-                  Run Verification
+                  Check Eligibility
                 </>
               )}
             </button>
@@ -552,20 +552,20 @@ export function PlaygroundView() {
               </div>
 
               <h2 className="mt-7 text-4xl font-bold tracking-tight">
-                {theme ? theme.title : "Verdict Score"}
+                {theme ? theme.title : "Result Score"}
               </h2>
 
               <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-white/80">
                 {result
                   ? `${draftInput.case_id} · ${latency ?? 0} MS`
-                  : "AWAITING VERIFICATION"}
+                  : "READY TO CHECK"}
               </p>
             </div>
 
             {result ? (
               <div className="mt-8">
                 <div className="mb-2 font-mono text-[10px] uppercase tracking-wider text-white/75">
-                  Cited Proof ({result.evidence.length}/5)
+                  Proof Records ({result.evidence.length}/5)
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {result.evidence.map((id) => (
@@ -583,8 +583,8 @@ export function PlaygroundView() {
               </div>
             ) : (
               <p className="mt-8 text-xs leading-relaxed text-white/75">
-                Click <strong>Run Verification</strong> to extract official rules, discard drafts
-                and rumors, and prove the verdict with ≤ 5 citations.
+                Click <strong>Check Eligibility</strong> to read the official rules, ignore drafts
+                and rumors, and prove the answer using at most 5 records.
               </p>
             )}
           </div>
@@ -779,35 +779,35 @@ export function PlaygroundView() {
                   <FilterPill
                     active={packetFilter === "cited"}
                     onClick={() => setPacketFilter("cited")}
-                    label={`Cited Proof (${result.evidence.length})`}
+                    label={`Proof Records (${result.evidence.length})`}
                     tone="teal"
                   />
                   {auditCounts["Superseded Draft"] > 0 && (
                     <FilterPill
                       active={packetFilter === "Superseded Draft"}
                       onClick={() => setPacketFilter("Superseded Draft")}
-                      label={`Superseded (${auditCounts["Superseded Draft"]})`}
+                      label={`Old Drafts (${auditCounts["Superseded Draft"]})`}
                     />
                   )}
                   {auditCounts["Unofficial Noise"] > 0 && (
                     <FilterPill
                       active={packetFilter === "Unofficial Noise"}
                       onClick={() => setPacketFilter("Unofficial Noise")}
-                      label={`Noise (${auditCounts["Unofficial Noise"]})`}
+                      label={`Rumors / Notes (${auditCounts["Unofficial Noise"]})`}
                     />
                   )}
                   {auditCounts.Conflicting > 0 && (
                     <FilterPill
                       active={packetFilter === "Conflicting"}
                       onClick={() => setPacketFilter("Conflicting")}
-                      label={`Conflicting (${auditCounts.Conflicting})`}
+                      label={`Conflicts (${auditCounts.Conflicting})`}
                     />
                   )}
                   {auditCounts.Irrelevant > 0 && (
                     <FilterPill
                       active={packetFilter === "Irrelevant"}
                       onClick={() => setPacketFilter("Irrelevant")}
-                      label={`Irrelevant (${auditCounts.Irrelevant})`}
+                      label={`Other Docs (${auditCounts.Irrelevant})`}
                     />
                   )}
                 </div>

@@ -410,13 +410,13 @@ export function BulkView() {
               <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10">
                 <FileSpreadsheet size={19} />
               </div>
-              <h2 className="mt-6 text-3xl font-bold tracking-tight">Mass Screening</h2>
+              <h2 className="mt-6 text-3xl font-bold tracking-tight">Check Many Students</h2>
               <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/80">
                 RULES + EXCEL (.XLSX / .CSV)
               </p>
               <p className="mt-3 text-xs leading-relaxed text-white/75">
-                Attach your hiring criteria, upload an Excel sheet of students & records, and
-                verify the entire batch concurrently.
+                Add your hiring rules, upload an Excel sheet of students & records, and check the
+                entire batch at the same time.
               </p>
             </div>
 
@@ -430,12 +430,12 @@ export function BulkView() {
                 {running ? (
                   <>
                     <Loader2 size={13} className="animate-spin" />
-                    Screening {completedCount}/{students.length}…
+                    Checking {completedCount}/{students.length}…
                   </>
                 ) : (
                   <>
                     <Play size={12} className="fill-current" />
-                    Screen {students.length} Students
+                    Check {students.length} Students
                   </>
                 )}
               </button>

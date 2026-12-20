@@ -227,4 +227,88 @@ export const demoCases: DemoCase[] = [
       ],
     },
   },
+  {
+    input: {
+      case_id: "other-student-distractor",
+      question: "Does Maya qualify for CloudPeak Systems?",
+      documents: [
+        doc("cp-policy", "CloudPeak Final Policy", "Requires CGPA at least 7.5 and zero active backlogs.", "2026-02-10"),
+        doc("cp-aman", "Aman Transcript", "Aman has CGPA 6.2 and 2 active backlogs.", "2026-02-12"),
+        doc("cp-maya-cgpa", "Maya Official Transcript", "Maya has CGPA 8.0.", "2026-02-12"),
+        doc("cp-maya-backlogs", "Maya Registrar Clearance", "Maya has 0 active backlogs.", "2026-02-12"),
+        doc("cp-priya", "Priya Transcript", "Priya has CGPA 9.1 and 1 active backlog.", "2026-02-12"),
+      ],
+    },
+    extraction: {
+      requirements: [
+        { criterion: "cgpa", operator: ">=", threshold: 7.5, doc_id: "cp-policy", authority: "final_policy", date: "2026-02-10" },
+        { criterion: "active_backlogs", operator: "==", threshold: 0, doc_id: "cp-policy", authority: "final_policy", date: "2026-02-10" },
+      ],
+      student_facts: [
+        { criterion: "cgpa", value: 8.0, doc_id: "cp-maya-cgpa", authority: "official_record", date: "2026-02-12" },
+        { criterion: "active_backlogs", value: 0, doc_id: "cp-maya-backlogs", authority: "official_record", date: "2026-02-12" },
+      ],
+    },
+  },
+  {
+    input: {
+      case_id: "newer-final-policy-update",
+      question: "Is Dev eligible for FinEdge under the latest official policy?",
+      documents: [
+        doc("fe-policy-jan", "FinEdge Final Policy (Jan)", "CGPA must be at least 8.0.", "2026-01-10"),
+        doc("fe-policy-feb", "FinEdge Final Policy (Feb Update)", "Updated final policy: CGPA must be at least 7.0.", "2026-02-18"),
+        doc("fe-record", "Dev Official Transcript", "Dev has CGPA 7.4.", "2026-02-20"),
+        doc("fe-rumor", "Placement Chat", "Heard they still want 8.0.", "2026-02-21"),
+      ],
+    },
+    extraction: {
+      requirements: [
+        { criterion: "cgpa", operator: ">=", threshold: 8.0, doc_id: "fe-policy-jan", authority: "final_policy", date: "2026-01-10" },
+        { criterion: "cgpa", operator: ">=", threshold: 7.0, doc_id: "fe-policy-feb", authority: "final_policy", date: "2026-02-18" },
+      ],
+      student_facts: [
+        { criterion: "cgpa", value: 7.4, doc_id: "fe-record", authority: "official_record", date: "2026-02-20" },
+        { criterion: "cgpa", value: 8.0, doc_id: "fe-rumor", authority: "unofficial_message", date: "2026-02-21" },
+      ],
+    },
+  },
+  {
+    input: {
+      case_id: "conflicting-final-policies",
+      question: "Does Kira qualify for PulseTech?",
+      documents: [
+        doc("pt-policy-a", "PulseTech Official Notice A", "Minimum CGPA is 7.0.", "2026-02-15"),
+        doc("pt-policy-b", "PulseTech Official Notice B", "Minimum CGPA is 7.5.", "2026-02-15"),
+        doc("pt-record", "Kira Official Transcript", "Kira has CGPA 7.2.", "2026-02-16"),
+      ],
+    },
+    extraction: {
+      requirements: [
+        { criterion: "cgpa", operator: ">=", threshold: 7.0, doc_id: "pt-policy-a", authority: "final_policy", date: "2026-02-15" },
+        { criterion: "cgpa", operator: ">=", threshold: 7.5, doc_id: "pt-policy-b", authority: "final_policy", date: "2026-02-15" },
+      ],
+      student_facts: [
+        { criterion: "cgpa", value: 7.2, doc_id: "pt-record", authority: "official_record", date: "2026-02-16" },
+      ],
+    },
+  },
+  {
+    input: {
+      case_id: "unofficial-claim-only",
+      question: "Can Neha apply to SkyGrid when only a chat message mentions her CGPA?",
+      documents: [
+        doc("sg-policy", "SkyGrid Final Policy", "Minimum CGPA is 7.0.", "2026-02-10"),
+        doc("sg-chat", "Student WhatsApp Message", "Neha told me her CGPA is 8.5.", "2026-02-12"),
+        doc("sg-calendar", "Campus Notice", "Interviews start next Monday.", "2026-02-11"),
+      ],
+    },
+    extraction: {
+      requirements: [
+        { criterion: "cgpa", operator: ">=", threshold: 7.0, doc_id: "sg-policy", authority: "final_policy", date: "2026-02-10" },
+      ],
+      student_facts: [
+        { criterion: "cgpa", value: 8.5, doc_id: "sg-chat", authority: "unofficial_message", date: "2026-02-12" },
+      ],
+    },
+  },
 ];

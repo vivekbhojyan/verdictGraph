@@ -10,9 +10,9 @@ import { ScoringView } from "@/components/ScoringView";
 type TabId = "playground" | "bulk" | "benchmark" | "scoring";
 
 const tabs: Array<{ id: TabId; label: string }> = [
-  { id: "playground", label: "Playground" },
+  { id: "playground", label: "Check Student" },
   { id: "bulk", label: "Bulk / Excel" },
-  { id: "benchmark", label: "Benchmark Suite" },
+  { id: "benchmark", label: "Run All Test Cases" },
   { id: "scoring", label: "API" },
 ];
 
@@ -33,11 +33,11 @@ export default function Dashboard() {
                   VerdictGraph
                 </h1>
                 <span className="rounded-full border border-[#04786c]/20 bg-[#04786c]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#04786c]">
-                  Placement Verifier
+                  Placement Checker
                 </span>
               </div>
               <p className="text-[11px] text-zinc-500">
-                Minimal proof placement verifier · ≤ 5 citations
+                Placement eligibility checker · up to 5 proof records
               </p>
             </div>
           </div>

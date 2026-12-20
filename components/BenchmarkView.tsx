@@ -104,9 +104,9 @@ export function BenchmarkView() {
         <div className="grid md:grid-cols-[minmax(240px,0.8fr)_minmax(0,1.4fr)]">
           <div className="flex flex-col justify-between bg-[#04786c] p-7 text-white">
             <div>
-              <h2 className="text-3xl font-bold tracking-tight">Benchmark Suite</h2>
+              <h2 className="text-3xl font-bold tracking-tight">Run All Test Cases</h2>
               <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/80">
-                {demoCases.length} ADVERSARIAL CASES · LIVE API
+                {demoCases.length} TEST CASES · LIVE CHECK
               </p>
             </div>
             <button
@@ -118,12 +118,12 @@ export function BenchmarkView() {
               {running ? (
                 <>
                   <Loader2 size={13} className="animate-spin" />
-                  Running Suite…
+                  Running Tests…
                 </>
               ) : (
                 <>
                   <Play size={12} className="fill-current" />
-                  Run All {demoCases.length} Cases
+                  Run All {demoCases.length} Test Cases
                 </>
               )}
             </button>
@@ -149,19 +149,19 @@ export function BenchmarkView() {
 
             <div className="mt-6 grid grid-cols-3 divide-x divide-zinc-200 border-t border-zinc-200 pt-4">
               <div className="pr-3">
-                <div className="text-[11px] text-zinc-500">Exact 100s</div>
+                <div className="text-[11px] text-zinc-500">Perfect 100s</div>
                 <div className="mt-0.5 font-mono text-lg font-bold text-zinc-900">
                   {completed.length > 0 ? `${exactPasses}/${completed.length}` : "—"}
                 </div>
               </div>
               <div className="px-3">
-                <div className="text-[11px] text-zinc-500">Mean Score</div>
+                <div className="text-[11px] text-zinc-500">Average Score</div>
                 <div className="mt-0.5 font-mono text-lg font-bold text-[#04786c]">
                   {completed.length > 0 ? `${meanScore}` : "—"}
                 </div>
               </div>
               <div className="pl-3">
-                <div className="text-[11px] text-zinc-500">Avg Latency</div>
+                <div className="text-[11px] text-zinc-500">Average Time</div>
                 <div className="mt-0.5 font-mono text-lg font-bold text-zinc-900">
                   {avgLatency !== null ? `${avgLatency} ms` : "—"}
                 </div>

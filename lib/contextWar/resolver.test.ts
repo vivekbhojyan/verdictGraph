@@ -198,4 +198,18 @@ describe("VerdictGraph resolver adversarial cases", () => {
     expect(result.decision).toBe("eligible");
     expect(result.evidence).toEqual(["P1", "S1"]);
   });
+
+  it("ignores other students' records and verifies the target student", () => {
+    const otherStudentCase = demoCases.find((item) => item.input.case_id === "other-student-distractor")!;
+    const result = resolveContextWar(otherStudentCase.input, otherStudentCase.extraction);
+    expect(result.decision).toBe("eligible");
+    expect(result.evidence).toEqual(["cp-policy", "cp-maya-cgpa", "cp-maya-backlogs"]);
+  });
+
+  it("uses the newer final policy when an updated final policy is published", () => {
+    const updatedPolicyCase = demoCases.find((item) => item.input.case_id === "newer-final-policy-update")!;
+    const result = resolveContextWar(updatedPolicyCase.input, updatedPolicyCase.extraction);
+    expect(result.decision).toBe("eligible");
+    expect(result.evidence).toEqual(["fe-policy-feb", "fe-record"]);
+  });
 });
