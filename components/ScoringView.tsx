@@ -7,7 +7,7 @@ export function ScoringView() {
     <section className="mx-auto max-w-3xl rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
       <div className="flex items-center gap-2">
         <Terminal size={16} className="text-[#04786c]" />
-        <h2 className="text-sm font-bold text-zinc-900">POST /api/context-war</h2>
+        <h2 className="text-sm font-bold text-zinc-900">Input & Output Format · POST /api/context-war</h2>
       </div>
 
       <div className="mt-5 grid gap-4 md:grid-cols-2">

@@ -13,7 +13,7 @@ const tabs: Array<{ id: TabId; label: string }> = [
   { id: "playground", label: "Check Student" },
   { id: "bulk", label: "Check in Bulk" },
   { id: "benchmark", label: "Run All Test Cases" },
-  { id: "scoring", label: "API" },
+  { id: "scoring", label: "Input & Output Format" },
 ];
 
 export default function Dashboard() {
