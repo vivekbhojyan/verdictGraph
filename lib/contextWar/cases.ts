@@ -277,8 +277,8 @@ export const demoCases: DemoCase[] = [
       case_id: "conflicting-final-policies",
       question: "Does Kira qualify for PulseTech?",
       documents: [
-        doc("pt-policy-a", "PulseTech Official Notice A", "Minimum CGPA is 7.0.", "2026-02-15"),
-        doc("pt-policy-b", "PulseTech Official Notice B", "Minimum CGPA is 7.5.", "2026-02-15"),
+        doc("pt-policy-a", "PulseTech Final Policy (Campus Portal)", "Minimum CGPA is 7.0.", "2026-02-15"),
+        doc("pt-policy-b", "PulseTech Final Policy (Placement Email)", "Minimum CGPA is 7.5.", "2026-02-15"),
         doc("pt-record", "Kira Official Transcript", "Kira has CGPA 7.2.", "2026-02-16"),
       ],
     },
