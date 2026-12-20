@@ -1,6 +1,6 @@
-# Context War
+# VerdictGraph
 
-Context War is an evidence-first campus placement eligibility engine. A structured Gemini extraction feeds a deterministic TypeScript resolver; a final validator ensures the grading API returns only a small, valid proof set.
+VerdictGraph is an evidence-first campus placement eligibility engine. A structured Gemini extraction feeds a deterministic TypeScript resolver; a final validator ensures the grading API returns only a small, valid proof set.
 
 ## Run locally
 

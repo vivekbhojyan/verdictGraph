@@ -3,7 +3,7 @@ import { demoCases } from "./cases";
 import { resolveContextWar } from "./resolver";
 import { validateEvidence } from "./validator";
 
-describe("Context War resolver adversarial cases", () => {
+describe("VerdictGraph resolver adversarial cases", () => {
   it("uses Nexa's final policy instead of its draft", () => {
     const result = resolveContextWar(demoCases[0].input, demoCases[0].extraction);
     expect(result.decision).toBe("eligible");
@@ -95,7 +95,7 @@ describe("Context War resolver adversarial cases", () => {
     expect(evidence).toEqual(["policy"]);
   });
 
-  it("solves the 30-record Context War packet with minimal citations (<= 5)", () => {
+  it("solves the 30-record packet with minimal citations (<= 5)", () => {
     const thirtyCase = demoCases.find((item) => item.input.case_id === "nexa-30-record-war")!;
     expect(thirtyCase.input.documents).toHaveLength(30);
     const result = resolveContextWar(thirtyCase.input, thirtyCase.extraction);

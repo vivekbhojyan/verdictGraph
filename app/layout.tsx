@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "VerdictGraph | Context War",
+  title: "VerdictGraph | Placement Eligibility Verifier",
   description: "Minimal, evidence-first campus placement eligibility verification.",
 };
 

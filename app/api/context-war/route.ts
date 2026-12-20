@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     const result = resolveContextWar(input, extraction);
     return NextResponse.json({ decision: result.decision, evidence: result.evidence });
   } catch (error) {
-    console.error("Context War grading failed:", error);
+    console.error("VerdictGraph grading failed:", error);
     const message = error instanceof Error && error.message === "GEMINI_API_KEY is not configured."
       ? error.message
       : "Unable to analyze this case.";

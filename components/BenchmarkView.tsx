@@ -181,7 +181,7 @@ export function BenchmarkView() {
         >
           <table className="w-full min-w-[680px] border-collapse text-left text-xs">
             <caption id="benchmark-table-caption" className="sr-only">
-              Benchmark results for Context War evaluation cases
+              Benchmark results for VerdictGraph evaluation cases
             </caption>
             <thead>
               <tr className="border-b border-zinc-200 text-[11px] uppercase tracking-wider text-zinc-400">

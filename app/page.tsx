@@ -13,7 +13,7 @@ const tabs: Array<{ id: TabId; label: string }> = [
   { id: "playground", label: "Playground" },
   { id: "bulk", label: "Bulk / Excel" },
   { id: "benchmark", label: "Benchmark Suite" },
-  { id: "scoring", label: "API & Scoring" },
+  { id: "scoring", label: "API" },
 ];
 
 export default function Dashboard() {
@@ -33,7 +33,7 @@ export default function Dashboard() {
                   VerdictGraph
                 </h1>
                 <span className="rounded-full border border-[#04786c]/20 bg-[#04786c]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#04786c]">
-                  Context War
+                  Placement Verifier
                 </span>
               </div>
               <p className="text-[11px] text-zinc-500">
@@ -44,7 +44,7 @@ export default function Dashboard() {
 
           <div
             role="tablist"
-            aria-label="Context War views"
+            aria-label="VerdictGraph views"
             className="flex items-center gap-1 overflow-x-auto"
           >
             {tabs.map((tab) => {
